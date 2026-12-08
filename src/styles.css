@@ -253,7 +253,7 @@ textarea {
   place-items: center;
   border-radius: 8px;
   color: var(--nav-muted);
-  transition: background-color 120ms ease, color 120ms ease, transform 80ms ease;
+  transition: background-color 120ms ease, color 120ms ease;
 }
 
 .rail-button:hover {
@@ -261,8 +261,12 @@ textarea {
   color: var(--nav-foreground);
 }
 
-.rail-button:active {
-  transform: scale(0.95);
+.rail-button > svg {
+  transition: transform 80ms ease;
+}
+
+.rail-button:active > svg {
+  transform: scale(0.94);
 }
 
 .rail-button.is-active {
