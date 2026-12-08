@@ -153,7 +153,9 @@ export function LibraryImageViewer({
         extraRight={
           <button
             type="button"
-            className={`lib-detail-tool-btn${briefOpen ? ' is-active' : ''}`}
+            className={`lib-detail-tool-btn lib-detail-tool-btn--compact-label${briefOpen ? ' is-active' : ''}`}
+            aria-label="编辑提示词"
+            title="编辑提示词"
             aria-pressed={briefOpen}
             onClick={() => setBriefOpen((v) => !v)}
           >

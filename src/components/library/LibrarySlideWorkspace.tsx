@@ -110,7 +110,9 @@ export function LibrarySlideWorkspace({
           <>
             <button
               type="button"
-              className="lib-detail-tool-btn"
+              className="lib-detail-tool-btn lib-detail-tool-btn--compact-label"
+              aria-label={zoom === 100 ? '适应窗口' : '缩放 85%'}
+              title={zoom === 100 ? '适应窗口' : '缩放 85%'}
               onClick={() => setZoom((z) => (z === 100 ? 85 : 100))}
             >
               <Maximize2 size={13} aria-hidden="true" />

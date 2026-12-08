@@ -1037,6 +1037,7 @@
 
 .lib-sheet-table {
   width: 100%;
+  min-width: 720px;
   border-collapse: collapse;
   table-layout: fixed;
   font-size: 13px;
@@ -1261,6 +1262,33 @@
   margin-bottom: 18px;
 }
 
+.lib-space-head__title-group {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex: 1 1 240px;
+  min-width: min(240px, 100%);
+}
+
+.lib-space-head__actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex: 0 1 auto;
+  min-width: 0;
+  max-width: 100%;
+}
+
+.lib-space-head__search {
+  width: 209px;
+  max-width: 100%;
+}
+
+.lib-space-head__create {
+  min-width: 88px;
+  flex-shrink: 0;
+}
+
 .lib-space-title-input {
   flex: 1;
   min-width: 0;
@@ -1315,6 +1343,10 @@
   gap: 10px;
   margin-bottom: 16px;
   flex-wrap: wrap;
+}
+
+.lib-space-filter-bar__search {
+  width: min(280px, 100%);
 }
 
 .lib-space-kanban {
@@ -1422,13 +1454,145 @@
   }
 }
 
+@container (max-width: 720px) {
+  .lib-space-head__title-group {
+    flex: 1 0 100%;
+    min-width: 0;
+  }
+
+  .lib-space-head__actions {
+    flex: 1 0 100%;
+  }
+
+  .lib-space-head__search {
+    flex: 1 1 0%;
+    width: auto;
+    min-width: 0;
+  }
+
+  .lib-slide-stage {
+    flex-direction: column;
+    gap: 14px;
+    padding: 14px 14px 140px;
+  }
+
+  .lib-slide-canvas-col {
+    order: 1;
+    width: 100%;
+  }
+
+  .lib-slide-rail {
+    order: 2;
+    width: 100%;
+    flex: 0 0 auto;
+    flex-direction: row;
+    align-items: center;
+    overflow-x: auto;
+    padding: 8px;
+    gap: 8px;
+  }
+
+  .lib-slide-rail__head {
+    flex: 0 0 auto;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4px;
+    padding: 0 4px;
+  }
+
+  .lib-slide-thumb {
+    width: 132px;
+    flex: 0 0 132px;
+  }
+
+  .lib-slide-rail__add {
+    width: 44px;
+    height: 64px;
+    flex: 0 0 44px;
+  }
+
+  .lib-slide-canvas {
+    padding: 18px 20px;
+    gap: 10px;
+  }
+
+  .lib-slide-canvas__title {
+    font-size: clamp(18px, 4.5cqi, 26px);
+  }
+
+  .lib-slide-canvas__body {
+    font-size: clamp(13px, 3cqi, 15px);
+    line-height: 1.55;
+  }
+}
+
 @container (max-width: 600px) {
   .lib-space-scroll {
     padding: 28px 20px 140px;
   }
 
+  .lib-space-title-input {
+    font-size: 24px;
+    line-height: 32px;
+  }
+
   .lib-space-kanban {
     grid-template-columns: minmax(0, 1fr);
+  }
+
+  .lib-page-scroll {
+    padding: 24px 18px 140px;
+  }
+
+  .lib-page-title-input {
+    font-size: 24px;
+    line-height: 32px;
+  }
+
+  .lib-page-block {
+    margin-left: 0;
+  }
+
+  .lib-page-toc-ticks {
+    display: none;
+  }
+
+  .lib-doc-stage {
+    padding: 14px 12px 140px;
+  }
+
+  .lib-doc-sheet {
+    padding: 22px 18px;
+  }
+
+  .lib-doc-sheet__brand {
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .lib-doc-sheet h1 {
+    font-size: 22px;
+    line-height: 30px;
+    overflow-wrap: anywhere;
+  }
+
+  .lib-doc-spec-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 6px;
+  }
+
+  .lib-image-stage {
+    padding: 14px 12px 140px;
+  }
+
+  .lib-image-frame {
+    padding: 12px;
+  }
+
+  .lib-image-brief-drawer {
+    left: 12px;
+    right: 12px;
+    width: auto;
   }
 
   .lib-site-chrome {
@@ -1447,6 +1611,14 @@
   .lib-site-url-form {
     min-width: 80px;
   }
+
+  .lib-site-viewport {
+    padding: 14px 12px 140px;
+  }
+
+  .lib-site-app-card {
+    padding: 18px 16px;
+  }
 }
 
 @container (max-width: 560px) {
@@ -1462,6 +1634,21 @@
   .lib-detail-topbar .entry-icon-button {
     width: 28px;
     height: 28px;
+  }
+
+  .lib-detail-topbar__right .lib-detail-tool-btn {
+    height: 28px;
+    padding: 0 7px;
+    font-size: 12px;
+    gap: 4px;
+  }
+
+  .lib-detail-topbar__right .lib-detail-tool-btn--compact-label {
+    padding: 0 6px;
+  }
+
+  .lib-detail-topbar__right .lib-detail-tool-btn--compact-label span {
+    display: none;
   }
 
   .lib-detail-zoom-btn {
@@ -1481,9 +1668,29 @@
     height: 20px;
     font-size: 10px;
   }
+
+  .lib-detail-composer-anchor {
+    padding: 0 12px 12px;
+  }
+
+  .lib-detail-composer__ctx {
+    max-width: 140px;
+  }
+}
+
+@container (max-width: 480px) {
+  .lib-detail-comments {
+    width: min(300px, calc(100cqi - 24px));
+  }
 }
 
 @container (max-width: 440px) {
+  .lib-detail-file-btn {
+    padding: 0 6px;
+    gap: 5px;
+    font-size: 12.5px;
+  }
+
   .lib-detail-share-btn__avatar {
     display: none;
   }

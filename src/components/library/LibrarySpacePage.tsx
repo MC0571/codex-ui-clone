@@ -42,7 +42,7 @@ export function LibrarySpacePage({
     <section className="lib-space-page" aria-label={`资料空间：${space.title}`}>
       <div className="lib-space-scroll">
         <div className="lib-space-head">
-          <div style={{ display: 'flex', alignItems: 'center', gap: 10, flex: 1, minWidth: 0 }}>
+          <div className="lib-space-head__title-group">
             <button type="button" className="entry-icon-button" aria-label="返回资料空间列表" onClick={onBack}>
               <ArrowLeft size={17} aria-hidden="true" />
             </button>
@@ -55,8 +55,8 @@ export function LibrarySpacePage({
             />
           </div>
 
-          <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
-            <label className="library-search" style={{ width: 209 }}>
+          <div className="lib-space-head__actions">
+            <label className="library-search lib-space-head__search">
               <Search size={15} strokeWidth={1.7} aria-hidden="true" />
               <input
                 value={query}
@@ -67,8 +67,7 @@ export function LibrarySpacePage({
             </label>
             <button
               type="button"
-              className="create-button"
-              style={{ minWidth: 88 }}
+              className="create-button lib-space-head__create"
               onClick={() => onCreatePageInSpace(`${space.title} · 新建记录`)}
             >
               <Plus size={14} aria-hidden="true" />
@@ -130,7 +129,7 @@ export function LibrarySpacePage({
             <p className="lib-space-board-note">{space.boardNote}</p>
 
             <div className="lib-space-filter-bar">
-              <label className="library-search" style={{ width: 280 }}>
+              <label className="library-search lib-space-filter-bar__search">
                 <Search size={14} strokeWidth={1.7} aria-hidden="true" />
                 <input
                   value={cardQuery}
