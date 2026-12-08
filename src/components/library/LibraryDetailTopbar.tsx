@@ -107,7 +107,7 @@ export function LibraryDetailTopbar({
           <ArrowLeft size={16} strokeWidth={1.75} aria-hidden="true" />
         </button>
 
-        <div className="lib-detail-topbar__menu-wrap" ref={fileWrapRef}>
+        <div className="lib-detail-topbar__menu-wrap lib-detail-topbar__menu-wrap--file" ref={fileWrapRef}>
           <button
             type="button"
             className="lib-detail-file-btn"
@@ -190,9 +190,9 @@ export function LibraryDetailTopbar({
             </div>
           )}
         </div>
-
-        {tools && <div className="lib-detail-topbar__tools">{tools}</div>}
       </div>
+
+      {tools && <div className="lib-detail-topbar__tools">{tools}</div>}
 
       <div className="lib-detail-topbar__right">
         {zoom !== undefined && onZoomChange && (
