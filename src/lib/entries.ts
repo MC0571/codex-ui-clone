@@ -466,13 +466,13 @@ export const taskItems = [
 ]
 
 export const taskSuggestions: readonly { icon: string; title: string; description: string; schedule?: TaskSchedule }[] = [
-  { icon: '🛡️', title: '依赖漏洞更新提醒', description: '发现工作区直接依赖存在高危安全更新时提醒我，并整理升级兼容范围' },
-  { icon: '🔍', title: 'PR 评审超时提醒', description: '当待我审阅的拉取请求超过两天未处理时提醒我，并汇总改动文件' },
-  { icon: '⏱️', title: 'CI 构建耗时监测', description: '发现主分支构建耗时明显上升或失败率波动时通知我，并分析瓶颈步骤' },
-  { icon: '📖', title: '寻找周末读物', description: '每周六给我发送一篇值得一读的文章。', schedule: { frequency: 'weekly', weekday: '星期六', time: '09:00' } },
-  { icon: '🔔', title: '价格提醒', description: '每天查看我关注的商品价格，并在降价时提醒我。' },
-  { icon: '🎵', title: '查找音乐演出', description: '每周帮我查找符合我喜好的新音乐演出。', schedule: { frequency: 'weekly', weekday: '星期一', time: '09:00' } },
+  { icon: '💼', title: '依赖漏洞更新提醒', description: '发现工作区直接依赖存在高危安全更新时提醒我，并整理升级兼容范围' },
+  { icon: '💼', title: 'PR 评审超时提醒', description: '当待我审阅的拉取请求超过两天未处理时提醒我，并汇总改动文件' },
+  { icon: '💼', title: 'CI 构建耗时监测', description: '发现主分支构建耗时明显上升或失败率波动时通知我，并分析瓶颈步骤' },
+  { icon: '🏷️', title: '价格提醒', description: '每天查看我关注的商品价格，并在降价时提醒我。' },
+  { icon: '🎟️', title: '查找音乐演出', description: '每周帮我查找符合我喜好的新音乐演出。', schedule: { frequency: 'weekly', weekday: '星期一', time: '09:00' } },
   { icon: '🎉', title: '帮我安排周末', description: '每周四给我推荐本地周末活动。', schedule: { frequency: 'weekly', weekday: '星期四', time: '09:00' } },
+  { icon: '📖', title: '寻找周末读物', description: '每周六给我发送一篇值得一读的文章。', schedule: { frequency: 'weekly', weekday: '星期六', time: '09:00' } },
 ] as const
 
 export interface PluginItem {

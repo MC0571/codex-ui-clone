@@ -1,5 +1,5 @@
 import { useEffect, useId, useRef, useState, type FormEvent, type Ref } from 'react'
-import { CalendarDays, ChevronDown, ChevronRight, Copy, MoreHorizontal, Pause, Pencil, Play, Plus, Search, SlidersHorizontal, Trash2, X } from 'lucide-react'
+import { CalendarCheck, ChevronDown, ChevronRight, Copy, MoreHorizontal, Pause, Pencil, Play, Plus, Search, SlidersHorizontal, Trash2, X } from 'lucide-react'
 import { taskSuggestions, type TaskDraft, type TaskSchedule, type TaskStatus } from '../lib/entries'
 import { defaultSchedule, type TaskEditorState, type TaskWorkspace } from '../hooks/useDemoTasks'
 import { CodexCheckbox, CodexSelect } from './CodexControls'
@@ -286,7 +286,7 @@ export function ScheduledTasksPage({ workspace }: { workspace: TaskWorkspace }) 
             <section className="scheduled-templates" aria-labelledby="scheduled-page-title">
               <header className="scheduled-templates__hero">
                 <span className="scheduled-templates__hero-icon" aria-hidden="true">
-                  <CalendarDays size={40} strokeWidth={1.5} />
+                  <CalendarCheck size={34} strokeWidth={1.5} />
                 </span>
                 <h1 id="scheduled-page-title">安排任务</h1>
                 <p>ChatGPT 可以帮你处理持续性任务，让你不必亲自动手。</p>
