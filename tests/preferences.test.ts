@@ -8,7 +8,7 @@ import {
 
 describe('preferences-schema', () => {
   it('exports expected storage key', () => {
-    assert.equal(PREFERENCES_STORAGE_KEY, 'codex-shell-preferences-v1')
+    assert.equal(PREFERENCES_STORAGE_KEY, 'codex-ui-clone-preferences-v1')
   })
 
   it('returns default preferences for null, undefined, primitives, and arrays without sharing mutable refs', () => {

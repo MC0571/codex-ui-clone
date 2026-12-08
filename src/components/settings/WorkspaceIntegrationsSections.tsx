@@ -594,7 +594,7 @@ export function DataSettings({
             const url = URL.createObjectURL(blob)
             const anchor = document.createElement('a')
             anchor.href = url
-            anchor.download = 'codex-shell-demo-export.json'
+            anchor.download = 'codex-ui-clone-demo-export.json'
             anchor.click()
             timeouts.set(() => URL.revokeObjectURL(url), 1000)
             setStatus('已生成演示数据导出。')

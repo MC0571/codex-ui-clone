@@ -16,7 +16,7 @@ export function HelpShortcutsDialog({
     <Modal open={open} onClose={onClose} labelledBy="help-dialog-title">
       <div className="dialog-card">
         <h2 id="help-dialog-title">帮助与键盘快捷键</h2>
-        <p>Codex Shell 本地高保真工作区支持以下全局与面板快捷键：</p>
+        <p>codex-ui-clone 本地高保真工作区支持以下全局与面板快捷键：</p>
         <div className="changes-list">
           {shortcuts.map((sc) => (
             <div key={sc.id} className="changes-row">

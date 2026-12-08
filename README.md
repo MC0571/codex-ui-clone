@@ -1,4 +1,4 @@
-# Codex Shell
+# codex-ui-clone
 
 一个用 **Web UI** 高保真复刻 Codex 桌面应用界面语言的学习项目，重点还原它作为 macOS 桌面客户端时的窗口结构、排版节奏、材质、颜色、组件状态与交互手感。
 

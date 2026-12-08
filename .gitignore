@@ -10,3 +10,5 @@ tools/audit*.py
 tools/plugin*.mjs
 tools/plugin*.py
 tools/build-report*.py
+tools/library-*.mjs
+tools/library-*.py

@@ -11,7 +11,7 @@ import {
   type WorkspaceTab,
 } from './types'
 
-const RIGHT_TABS_WIDTH_STORAGE_KEY = 'codex-shell:right-tabs-width'
+const RIGHT_TABS_WIDTH_STORAGE_KEY = 'codex-ui-clone:right-tabs-width'
 
 const DEFAULT_PINNED_TOOLS: LauncherTool[] = ['file', 'terminal', 'page', 'slides', 'changes']
 

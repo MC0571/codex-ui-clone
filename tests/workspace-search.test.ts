@@ -4,7 +4,7 @@ import { findWorkspaceMatches } from '../src/lib/workspace-search.ts'
 
 describe('findWorkspaceMatches', () => {
   it('returns an empty array for empty or whitespace-only queries', () => {
-    const entries: [string, string][] = [['README.md', 'codex-shell workspace']]
+    const entries: [string, string][] = [['README.md', 'codex-ui-clone workspace']]
     assert.deepEqual(findWorkspaceMatches(entries, ''), [])
     assert.deepEqual(findWorkspaceMatches(entries, '   \t\n  '), [])
     assert.deepEqual(findWorkspaceMatches([], 'codex'), [])

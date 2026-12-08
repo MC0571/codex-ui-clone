@@ -1,4 +1,4 @@
-export const SIDEBAR_WIDTH_STORAGE_KEY = 'codex-shell:sidebar-width'
+export const SIDEBAR_WIDTH_STORAGE_KEY = 'codex-ui-clone:sidebar-width'
 export const SIDEBAR_MIN_WIDTH = 220
 export const SIDEBAR_MAX_WIDTH = 640
 export const SIDEBAR_DEFAULT_WIDTH = 300

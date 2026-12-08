@@ -117,7 +117,7 @@ const defaultProfile: DemoProfile = {
   builderName: 'Marchen',
 }
 
-export const PREFERENCES_STORAGE_KEY = ['codex', 'shell', 'preferences', 'v1'].join('-')
+export const PREFERENCES_STORAGE_KEY = ['codex', 'ui', 'clone', 'preferences', 'v1'].join('-')
 
 export const defaultPreferences: Preferences = {
   theme: 'light',

@@ -2,7 +2,7 @@
 set -euo pipefail
 
 AB="${AGENT_BROWSER_BIN:-/opt/homebrew/bin/agent-browser}"
-DIR="${VERIFY_OUT_DIR:-/tmp/codex-shell-verify}"
+DIR="${VERIFY_OUT_DIR:-/tmp/codex-ui-clone-verify}"
 mkdir -p "$DIR"
 if [[ -z "${AGENT_BROWSER_EXECUTABLE_PATH:-}" ]]; then
   for candidate in "$HOME"/Library/Caches/ms-playwright/chromium-*/chrome-mac-arm64/Google\ Chrome\ for\ Testing.app/Contents/MacOS/Google\ Chrome\ for\ Testing; do
