@@ -1,0 +1,203 @@
+@layer components {
+.modal.command-modal {
+  margin: min(220px, max(16px, calc((100dvh - 555px) / 2))) auto auto;
+  max-height: calc(100dvh - 32px);
+}
+
+.modal.command-modal::backdrop {
+  background: rgba(0, 0, 0, 0.13);
+  backdrop-filter: none;
+}
+
+.command-search-panel {
+  display: flex;
+  flex-direction: column;
+  width: min(844px, calc(100vw - 32px));
+  height: min(555px, calc(100dvh - 32px));
+  min-height: min(555px, calc(100dvh - 32px));
+  max-height: min(555px, calc(100dvh - 32px));
+  border-radius: 16px;
+  background: light-dark(#f3f3f3, var(--surface-elevated));
+  border: 1px solid light-dark(rgba(0, 0, 0, 0.08), var(--border));
+  box-shadow: 0 20px 64px rgba(0, 0, 0, 0.18), 0 2px 10px rgba(0, 0, 0, 0.08);
+}
+
+.command-search-panel .command-search {
+  height: 50.6px;
+  min-height: 50.6px;
+  margin: 0;
+  padding: 0 18px;
+  border: 0;
+  border-bottom: 1px solid light-dark(rgba(0, 0, 0, 0.06), var(--border-subtle));
+  border-radius: 0;
+  background: transparent;
+  gap: 10px;
+}
+
+.command-search-panel .command-search:focus-within {
+  outline: none;
+}
+
+.command-search-panel input[type="search"] {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  background: transparent;
+  font-size: 16px;
+  font-weight: 450;
+  line-height: 1.35;
+  color: var(--text);
+}
+
+.command-search-panel input[type="search"]:focus-visible {
+  outline: none;
+}
+
+.command-search-panel input::-webkit-search-cancel-button {
+  display: none;
+}
+
+.command-search-panel .command-list {
+  flex: 1 1 auto;
+  min-height: 0;
+  max-height: none;
+  padding: 8px 12px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.command-search-panel .command-list:empty {
+  display: none;
+}
+
+.command-search-panel .command-group-label {
+  padding: 8px 10px 4px;
+  color: var(--text-tertiary);
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.command-search-panel .command-row {
+  min-height: 40px;
+  height: 40px;
+  padding: 0 10px;
+  border-radius: 10px;
+  gap: 10px;
+  cursor: pointer;
+}
+
+.command-search-panel .command-row.is-active {
+  background: light-dark(rgba(0, 0, 0, 0.06), rgba(255, 255, 255, 0.09));
+}
+
+.command-search-panel .command-row > svg {
+  flex-shrink: 0;
+}
+
+.command-result-copy {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.command-result-copy strong,
+.command-result-copy small {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.command-result-copy strong {
+  font-size: 14px;
+  font-weight: 450;
+  line-height: 1.35;
+}
+
+.command-result-copy small {
+  color: var(--text-secondary);
+  font-size: 12px;
+}
+
+.command-result-copy mark {
+  background: light-dark(#f6e3af, #644c1b);
+  color: var(--text);
+}
+
+.command-search-panel .command-empty {
+  flex: 1 1 auto;
+  display: grid;
+  place-items: center;
+  margin: 0;
+  color: var(--text-secondary);
+  font-size: 13px;
+}
+
+.command-bottom-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding: 8px 14px;
+  border-top: 1px solid light-dark(rgba(0, 0, 0, 0.06), var(--border-subtle));
+}
+
+.command-bottom-bar__scopes {
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+.command-scope-tab {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 35.2px;
+  min-width: 57.2px;
+  padding: 0 12px;
+  border-radius: 10px;
+  color: var(--text-secondary);
+  font-size: 14px;
+  font-weight: 450;
+  white-space: nowrap;
+  transition: background-color 120ms ease, color 120ms ease;
+}
+
+.command-scope-tab.is-wide {
+  min-width: 88px;
+}
+
+.command-scope-tab:hover {
+  background: light-dark(rgba(0, 0, 0, 0.04), rgba(255, 255, 255, 0.06));
+  color: var(--text);
+}
+
+.command-scope-tab.is-selected {
+  background: light-dark(rgba(0, 0, 0, 0.07), rgba(255, 255, 255, 0.12));
+  color: var(--text);
+  font-weight: 550;
+}
+
+.command-bottom-bar__hints {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--text-tertiary);
+  font-size: 11px;
+}
+
+.command-bottom-bar__hints span {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.command-bottom-bar__hints kbd {
+  height: 18px;
+  min-width: 18px;
+  padding: 0 4px;
+  font-size: 10px;
+}
+}

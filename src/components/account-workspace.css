@@ -1,0 +1,115 @@
+@layer components {
+.modal.rail-panel-modal {
+  position: fixed;
+  inset: auto auto 54px max(8px, calc(var(--rail-width) - 2px));
+  width: min(276px, calc(100vw - 74px));
+  max-height: calc(100dvh - 64px);
+  margin: 0;
+  overflow: auto;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--surface-elevated);
+  box-shadow: var(--panel-shadow);
+}
+
+.modal.rail-usage-modal {
+  inset-block-end: 92px;
+  max-height: calc(100dvh - 102px);
+}
+
+.modal.rail-panel-modal::backdrop {
+  background: transparent;
+  backdrop-filter: none;
+}
+
+.profile-menu { padding: 6px; }
+
+.rail-panel-header,
+.profile-menu__account,
+.profile-menu__row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.rail-panel-header { justify-content: space-between; padding-inline: 8px 2px; }
+.rail-panel-header h2 { margin: 0; font-size: .875rem; }
+
+.profile-menu__account,
+.profile-menu__row {
+  width: 100%;
+  min-height: 34px;
+  padding: 6px 8px;
+  border-radius: 7px;
+  text-align: start;
+  font-size: .8125rem;
+}
+
+.profile-menu__account:hover,
+.profile-menu__row:hover { background: var(--selected); }
+
+.profile-menu__avatar {
+  flex: 0 0 30px;
+  height: 30px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--accent-soft);
+  color: var(--text);
+  font-weight: 650;
+}
+
+.profile-menu__identity { display: grid; gap: 2px; min-width: 0; }
+.profile-menu__identity strong,
+.profile-menu__identity small { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.profile-menu__identity small,
+.profile-menu__row svg { color: var(--text-secondary); }
+.profile-menu__row span { flex: 1; }
+.profile-menu__chevron { margin-inline-start: auto; }
+.profile-menu__divider { border-top: 1px solid var(--border-subtle); margin: 4px 6px; }
+
+.demo-usage-summary {
+  display: grid;
+  gap: 7px;
+  margin: 5px 0;
+  padding: 8px;
+  font-size: .8125rem;
+}
+
+.demo-usage-summary > div {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 5px;
+}
+
+.demo-usage-summary dt { color: var(--text-secondary); }
+.demo-usage-summary dd { margin: 0; }
+.demo-usage-summary meter { grid-column: 1 / -1; width: 100%; }
+
+.settings-account-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+
+.settings-account-row { gap: 8px; }
+.settings-account-row button { flex-shrink: 0; }
+.edit-field-dialog form { display: grid; gap: 7px; }
+.edit-field-dialog .project-field input { min-width: 0; }
+.edit-field-dialog button:disabled { opacity: .5; }
+/* The old sidebar menu rules use absolute positioning; the dialog now owns placement. */
+.rail-panel-modal .profile-menu {
+  position: static;
+  inset: auto;
+  width: auto;
+  margin: 0;
+  padding: 6px;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  animation: none;
+}
+}

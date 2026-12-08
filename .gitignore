@@ -1,0 +1,12 @@
+node_modules/
+dist/
+__pycache__/
+*.pyc
+.DS_Store
+*.local
+docs/pixel-audit/
+tools/audit*.mjs
+tools/audit*.py
+tools/plugin*.mjs
+tools/plugin*.py
+tools/build-report*.py
