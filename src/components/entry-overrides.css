@@ -1,27 +1,43 @@
 @layer overrides {
-/* EntrySidebar 9px left padding (420.2×33 rows at x=66) */
+/* EntrySidebar aligned to native rhythm: 18px heading, 13px nav, y~413.5 recent list */
 .entry-sidebar__header {
-  padding: 16px 9px 0;
+  padding: 14px 9px 0 17.6px;
 }
 
 .entry-sidebar__header h1 {
-  padding-left: 8px;
-  font-size: 20px;
+  padding-left: 0;
+  font-size: 18px;
+  line-height: 24px;
 }
 
 .entry-sidebar__scroll {
-  padding: 0 9px 8px;
+  padding: 4px 9px 10px;
+}
+
+.entry-nav-row {
+  height: 33px;
+  flex: 0 0 33px;
+  font-size: 13px;
+  line-height: 19px;
+}
+
+.sidebar-section-label--entry {
+  margin: 22px 0 6px;
+  padding: 0 8px;
+  font-size: 13px;
+  line-height: 18px;
 }
 
 /* EntryPage header & controls (08-library) */
 .library-header {
   align-items: flex-start;
-  margin-bottom: 20px;
+  margin-bottom: 18px;
 }
 
 .library-header h1 {
-  font-size: 26px;
-  line-height: 32px;
+  font-size: 24px;
+  line-height: 28.8px;
+  font-weight: 500;
 }
 
 .library-header__actions {
@@ -52,7 +68,7 @@
 }
 
 .library-tabs {
-  margin-bottom: 20px;
+  margin-bottom: 18px;
 }
 
 .library-tab {
@@ -67,33 +83,90 @@
   border-radius: 8px;
 }
 
+/* List rows: 70.4px height, hover checkbox gutter, 44x44 mini preview, 264px left-aligned owner */
 .library-row {
-  padding: 0 12px 0 16px;
+  padding: 0 12px 0 10px;
+  cursor: pointer;
+}
+
+.library-row.is-selected {
+  background: color-mix(in srgb, var(--selected) 70%, transparent);
+  border-radius: 8px;
+}
+
+.library-row__gutter {
+  width: 26px;
+  height: 100%;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+}
+
+.library-row__checkbox {
+  width: 15.4px;
+  height: 15.4px;
+  border-radius: 4px;
+  border: 1.5px solid var(--border-strong);
+  background: var(--surface);
+  color: #ffffff;
+  display: grid;
+  place-items: center;
+  opacity: 0;
+  transition: opacity 120ms ease, background-color 120ms ease, border-color 120ms ease;
+}
+
+.library-row:hover .library-row__checkbox,
+.library-row:focus-within .library-row__checkbox,
+.library-list.has-selection .library-row__checkbox,
+.library-row__checkbox.is-checked {
+  opacity: 1;
+}
+
+.library-row__checkbox.is-checked {
+  background: #1a1c1f;
+  border-color: #1a1c1f;
 }
 
 .library-row__icon {
-  width: 32px;
-  height: 32px;
-  margin-right: 12px;
+  width: 44px;
+  height: 44px;
+  margin-right: 16px;
   border-radius: 8px;
   background: var(--surface-subtle);
   border: 1px solid var(--border-subtle);
+  overflow: hidden;
+  display: grid;
+  place-items: center;
+}
+
+.library-row__content {
+  gap: 2px;
+}
+
+.library-row__title {
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 20px;
 }
 
 .library-row__owner {
-  width: auto;
-  min-width: 72px;
+  width: 264px;
+  min-width: 264px;
   margin-left: auto;
+  justify-content: flex-start;
+  padding-left: 12px;
 }
 
 .library-avatar {
-  width: 20px;
-  height: 20px;
+  width: 22px;
+  height: 22px;
+  background: #6c46ff;
+  color: #ffffff;
 }
 
 .library-row__more-wrap {
   position: relative;
-  width: 28px;
+  width: 48px;
   margin-left: 10px;
   display: flex;
   justify-content: flex-end;
@@ -111,12 +184,336 @@
   opacity: 1;
 }
 
-/* Grid view (09-library-grid): 4-col 296×212 borderless preview cards */
+/* Native 233px row menu with icons & red delete */
+.library-row-menu {
+  width: 233px;
+  padding: 6px;
+  border-radius: 14px;
+}
+
+.library-row-menu__row {
+  height: 31.4px;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 0 10px;
+  border-radius: 8px;
+  font-size: 13px;
+  color: var(--text);
+}
+
+.library-row-menu__divider {
+  height: 1px;
+  margin: 4px 6px;
+  background: var(--border-subtle);
+}
+
+/* 44x44 content mini thumbnails */
+.lib-mini-thumb {
+  width: 100%;
+  height: 100%;
+  padding: 4px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  background: var(--surface);
+}
+
+.lib-mini-thumb__badge {
+  display: inline-block;
+  align-self: flex-start;
+  padding: 1px 4px;
+  border-radius: 3px;
+  font-size: 8px;
+  font-weight: 700;
+  color: #ffffff;
+  line-height: 11px;
+}
+
+.lib-mini-thumb__badge.is-pdf {
+  background: #dc2626;
+}
+
+.lib-mini-thumb__badge.is-docx {
+  background: #2563eb;
+}
+
+.lib-mini-thumb__badge.is-xlsx {
+  background: #16a34a;
+}
+
+.lib-mini-thumb__lines {
+  display: grid;
+  gap: 3px;
+}
+
+.lib-mini-thumb__lines i {
+  display: block;
+  height: 2px;
+  border-radius: 99px;
+  background: var(--border-strong);
+}
+
+.lib-mini-thumb__page-head {
+  font-size: 7px;
+  font-weight: 600;
+  color: var(--text-secondary);
+  white-space: nowrap;
+  overflow: hidden;
+}
+
+.lib-mini-thumb--slide {
+  background: linear-gradient(135deg, light-dark(#eef4ff, #1f293d), light-dark(#f8f9fc, #1a1f2b));
+}
+
+.lib-mini-thumb__bar {
+  height: 2px;
+  width: 100%;
+  background: #f97316;
+  border-radius: 99px;
+}
+
+.lib-mini-thumb__title {
+  font-size: 7px;
+  font-weight: 600;
+  color: var(--text);
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+.lib-mini-thumb__cols {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 3px;
+}
+
+.lib-mini-thumb__cols i {
+  display: block;
+  height: 10px;
+  border-radius: 2px;
+  background: light-dark(rgba(255, 255, 255, 0.9), rgba(255, 255, 255, 0.12));
+}
+
+.lib-mini-thumb__grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2px;
+}
+
+.lib-mini-thumb__grid i {
+  display: block;
+  height: 6px;
+  border-radius: 1.5px;
+  background: var(--surface-muted);
+}
+
+.lib-mini-thumb--site {
+  background: #171a23;
+}
+
+.lib-mini-thumb__site-dots {
+  display: inline-flex;
+  gap: 2px;
+}
+
+.lib-mini-thumb__site-dots i {
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background: #64748b;
+  display: block;
+}
+
+.lib-mini-thumb__site-hero {
+  height: 20px;
+  border-radius: 3px;
+  background: linear-gradient(135deg, #2563eb, #6366f1);
+}
+
+/* Batch selection bar */
+.lib-batch-bar {
+  position: fixed;
+  bottom: 22px;
+  left: 50%;
+  transform: translateX(-20%);
+  height: 44px;
+  padding: 0 8px 0 14px;
+  border-radius: 999px;
+  border: 1px solid var(--border-subtle);
+  background: var(--surface-elevated);
+  box-shadow: var(--panel-shadow);
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  z-index: 60;
+}
+
+.lib-batch-bar__count {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--text);
+  margin-right: 6px;
+}
+
+.lib-batch-bar__btn {
+  height: 30px;
+  padding: 0 10px;
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 12.5px;
+  color: var(--text);
+}
+
+.lib-batch-bar__btn:hover {
+  background: var(--hover);
+}
+
+.lib-batch-bar__btn.is-danger {
+  color: var(--danger);
+}
+
+/* Centered empty state for "与你共享" */
+.lib-empty-centered {
+  min-height: 480px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  text-align: center;
+}
+
+.lib-empty-centered__icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  background: var(--surface-muted);
+  color: var(--text-secondary);
+  display: grid;
+  place-items: center;
+  margin-bottom: 4px;
+}
+
+.lib-empty-centered strong {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.lib-empty-centered p {
+  margin: 0;
+  font-size: 13px;
+  color: var(--text-tertiary);
+}
+
+/* Trash & Google Drive structured tables */
+.lib-trash-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 0 13.6px 18px;
+  padding: 12px 16px;
+  border-radius: 12px;
+  background: var(--surface-muted);
+  font-size: 13px;
+  color: var(--text-secondary);
+}
+
+.lib-trash-empty-btn {
+  height: 32px;
+  padding: 0 14px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  font-size: 12.5px;
+  font-weight: 500;
+  color: var(--text);
+}
+
+.lib-trash-empty-btn:disabled {
+  opacity: 0.45;
+}
+
+.lib-table-wrap {
+  padding: 0 13.6px;
+}
+
+.lib-table-head {
+  display: grid;
+  align-items: center;
+  padding: 8px 10px;
+  border-bottom: 1px solid var(--border-subtle);
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--text-tertiary);
+}
+
+.lib-table-head--trash {
+  grid-template-columns: 1fr 120px 140px 168px;
+}
+
+.lib-table-head--drive {
+  grid-template-columns: 1fr 220px;
+}
+
+.lib-trash-row {
+  display: grid;
+  grid-template-columns: 1fr 120px 140px 168px;
+  padding: 0 10px;
+  cursor: default;
+}
+
+.lib-trash-row__name {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+}
+
+.lib-trash-row__cell {
+  font-size: 13px;
+  color: var(--text-secondary);
+}
+
+.lib-drive-row {
+  width: 100%;
+  display: grid;
+  grid-template-columns: 1fr 220px;
+  padding: 0 10px;
+  text-align: left;
+}
+
+.lib-drive-row__name {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+
+.lib-drive-row__icon {
+  width: 34px;
+  height: 34px;
+  border-radius: 8px;
+  background: var(--surface-subtle);
+  border: 1px solid var(--border-subtle);
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+
+.lib-drive-row__time {
+  font-size: 13px;
+  color: var(--text-tertiary);
+}
+
+/* Grid view (09-library-grid): 4-col 296x212 borderless preview cards with y=218.8 top air */
 .library-list.is-grid {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 296px));
   gap: 24px 24px;
-  padding: 0 13.6px 28px;
+  padding: 18px 13.6px 28px;
 }
 
 .library-list.is-grid .library-row {
@@ -352,9 +749,11 @@
 
 .library-grid-thumb__art {
   flex: 1;
+  min-height: 0;
   display: grid;
   place-items: center;
   border-radius: 8px;
+  overflow: hidden;
   background: linear-gradient(135deg, light-dark(#f3eefe, #28213a), light-dark(#eaf4ff, #1c2838));
 }
 
@@ -362,13 +761,16 @@
   padding-top: 6px;
   font-size: 10.5px;
   color: var(--text-tertiary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 .library-grid-title {
-  margin-top: 10px;
-  font-size: 14px;
-  line-height: 20px;
-  font-weight: 450;
+  margin-top: 12px;
+  font-size: 13px;
+  line-height: 18px;
+  font-weight: 430;
   color: var(--text);
   text-align: center;
   white-space: nowrap;
@@ -392,7 +794,7 @@
 .library-create-menu {
   position: absolute;
   right: 0;
-  top: calc(100% + 8px);
+  top: calc(100% + 4px);
   width: 252px;
   min-height: 385px;
   padding: 8px;
@@ -468,7 +870,7 @@
 
 .library-create-menu__divider {
   height: 1px;
-  margin: 5px 8px;
+  margin: 6px 8px;
   background: var(--border-subtle);
 }
 

@@ -1,17 +1,21 @@
 import {
   Bell,
+  FileSpreadsheet,
   FileText,
-  Folder,
+  Globe2,
+  Image as ImageIcon,
+  Layers,
   LayoutGrid,
   Plus,
+  Presentation,
   Search,
   Trash2,
   UserRound,
   Users,
 } from 'lucide-react'
-import { useState } from 'react'
-import { libraryDocs, libraryRecent, libraryRecentAll, libraryShortcuts } from '../lib/entries'
-import type { DemoLibrary, LibraryCollection, LibraryEntry } from '../lib/library-workspace'
+import { useState, type ReactNode } from 'react'
+import type { DemoLibrary, LibraryCollection, LibraryEntry, LibraryItem } from '../lib/library-workspace'
+import { GoogleDriveLogo } from './library/LibraryThumbnails'
 
 export type EntryId = 'library' | 'tasks' | 'plugins' | 'code-review' | 'sites' | 'health'
 
@@ -29,7 +33,7 @@ function EntryHeader({
   actions,
 }: {
   title: string
-  actions?: React.ReactNode
+  actions?: ReactNode
 }) {
   return (
     <header className="entry-sidebar__header">
@@ -39,13 +43,19 @@ function EntryHeader({
   )
 }
 
+function RecentDocIcon({ doc }: { doc: LibraryItem }) {
+  if (doc.kind === 'sheet') return <FileSpreadsheet size={15} strokeWidth={1.7} />
+  if (doc.kind === 'slide') return <Presentation size={15} strokeWidth={1.7} />
+  if (doc.kind === 'image') return <ImageIcon size={15} strokeWidth={1.7} />
+  if (doc.kind === 'site') return <Globe2 size={15} strokeWidth={1.7} />
+  return <FileText size={15} strokeWidth={1.7} />
+}
+
 export function EntrySidebar({ entry, workspace, onOpenSearch, onAction }: EntrySidebarProps) {
   const [recentExpanded, setRecentExpanded] = useState(false)
-  const recent = (recentExpanded ? libraryRecentAll : libraryRecent).flatMap((title) => {
-    const seed = libraryDocs.find((doc) => doc.title === title)
-    const doc = seed && workspace.docs.find((item) => item.id === seed.id)
-    return doc ? [doc] : []
-  })
+  const recentDocs = workspace.docs
+    .filter((doc) => doc.kind !== 'site')
+    .slice(0, recentExpanded ? 9 : 5)
 
   function selectCollection(label: LibraryCollection) {
     workspace.selectCollection(label)
@@ -59,44 +69,93 @@ export function EntrySidebar({ entry, workspace, onOpenSearch, onAction }: Entry
           title="资料空间"
           actions={
             <>
-              <button type="button" className="entry-icon-button" aria-label="创建" onClick={() => window.dispatchEvent(new CustomEvent('codex:library-create'))}><Plus size={18} /></button>
-              <button type="button" className="entry-icon-button" aria-label="通知" onClick={() => window.dispatchEvent(new CustomEvent('codex:library-notify'))}><Bell size={18} /></button>
-              <button type="button" className="entry-icon-button" aria-label="搜索" aria-haspopup="dialog" onClick={onOpenSearch}><Search size={18} /></button>
+              <button
+                type="button"
+                className="entry-icon-button"
+                aria-label="创建"
+                onClick={() => window.dispatchEvent(new CustomEvent('codex:library-create'))}
+              >
+                <Plus size={18} />
+              </button>
+              <button
+                type="button"
+                className="entry-icon-button"
+                aria-label="通知"
+                onClick={() => window.dispatchEvent(new CustomEvent('codex:library-notify'))}
+              >
+                <Bell size={18} />
+              </button>
+              <button
+                type="button"
+                className="entry-icon-button"
+                aria-label="搜索"
+                aria-haspopup="dialog"
+                onClick={onOpenSearch}
+              >
+                <Search size={18} />
+              </button>
             </>
           }
         />
+
         <div className="entry-sidebar__scroll">
           {collections.map((label, index) => {
-            const icons = [<LayoutGrid size={16} />, <UserRound size={16} />, <Users size={16} />, <span className="google-g">G</span>]
-            return <SidebarRow key={label} icon={icons[index]} active={workspace.collection === label} label={label} onClick={() => selectCollection(label)} />
+            const icons = [
+              <LayoutGrid size={15} strokeWidth={1.7} />,
+              <UserRound size={15} strokeWidth={1.7} />,
+              <Users size={15} strokeWidth={1.7} />,
+              <GoogleDriveLogo size={15} />,
+            ]
+            const isActive = workspace.collection === label && !workspace.openedSpaceId && !workspace.opened
+            return (
+              <SidebarRow
+                key={label}
+                icon={icons[index]}
+                active={isActive}
+                label={label}
+                onClick={() => selectCollection(label)}
+              />
+            )
           })}
+
           <div className="sidebar-section-label sidebar-section-label--entry">资料空间</div>
-          {libraryShortcuts.map((item) => (
+          {workspace.spaces.map((space) => (
             <SidebarRow
-              key={item.id}
-              icon={<Folder size={16} />}
-              label={item.title}
+              key={space.id}
+              icon={<Layers size={15} strokeWidth={1.7} />}
+              active={workspace.openedSpaceId === space.id}
+              label={space.title}
               onClick={() => {
-                const match = workspace.docs.find((d) => d.title.includes(item.title))
-                if (match) {
-                  workspace.setOpened({ entry, id: match.id })
-                } else {
-                  workspace.createEntryDoc(entry, item.title, 'page', `# ${item.title}\n\n这里集中管理与「${item.title}」相关的页面、草稿与站点规范。`)
-                }
-                onAction?.(`已打开资料空间：${item.title}`)
+                workspace.openSpace(space.id)
+                onAction?.(`已打开资料空间：${space.title}`)
               }}
             />
           ))}
+
           <div className="sidebar-section-label sidebar-section-label--entry">最近</div>
-          {recent.map((doc) => (
-            <SidebarRow key={doc.id} icon={<FileText size={16} />} label={doc.title || '未命名资料'} muted onClick={() => workspace.setOpened({ entry, id: doc.id })} />
+          {recentDocs.map((doc) => (
+            <SidebarRow
+              key={doc.id}
+              icon={<RecentDocIcon doc={doc} />}
+              label={doc.title || '未命名资料'}
+              active={workspace.opened?.id === doc.id}
+              muted
+              onClick={() => workspace.openDoc(entry, doc.id)}
+            />
           ))}
-          <button type="button" className="sidebar-show-more" onClick={() => setRecentExpanded((value) => !value)}>{recentExpanded ? '收起显示' : '展开显示'}</button>
+          <button
+            type="button"
+            className="sidebar-show-more"
+            onClick={() => setRecentExpanded((value) => !value)}
+          >
+            {recentExpanded ? '收起显示' : '展开显示'}
+          </button>
+
           <div className="entry-sidebar__bottom">
             <SidebarRow
-              icon={<Trash2 size={16} />}
+              icon={<Trash2 size={15} strokeWidth={1.7} />}
               label={workspace.trashedDocs.length > 0 ? `回收站 (${workspace.trashedDocs.length})` : '回收站'}
-              active={workspace.collection === '回收站'}
+              active={workspace.collection === '回收站' && !workspace.openedSpaceId && !workspace.opened}
               onClick={() => selectCollection('回收站')}
             />
           </div>
@@ -113,14 +172,18 @@ function SidebarRow({
   muted = false,
   onClick,
 }: {
-  icon: React.ReactNode
+  icon: ReactNode
   label: string
   active?: boolean
   muted?: boolean
   onClick?: () => void
 }) {
   return (
-    <button type="button" className={`entry-nav-row${active ? ' is-active' : ''}${muted ? ' is-muted' : ''}`} onClick={onClick}>
+    <button
+      type="button"
+      className={`entry-nav-row${active ? ' is-active' : ''}${muted ? ' is-muted' : ''}`}
+      onClick={onClick}
+    >
       <span className="entry-nav-row__icon">{icon}</span>
       <span className="entry-nav-row__label">{label}</span>
     </button>

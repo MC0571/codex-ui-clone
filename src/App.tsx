@@ -246,6 +246,11 @@ export default function App() {
     seedDraft(`请按「${skill}」的步骤处理这次任务。\n`)
   }, [newChat, seedDraft])
 
+  const handleLibraryAskChat = useCallback((prompt: string) => {
+    newChat()
+    seedDraft(prompt)
+  }, [newChat, seedDraft])
+
   const toggleTheme = useCallback(() => {
     updatePreference('theme', resolvedTheme === 'dark' ? 'light' : 'dark')
   }, [resolvedTheme, updatePreference])
@@ -818,7 +823,7 @@ export default function App() {
                 ) : entryId === 'health' ? (
                   <HealthPage workspace={demoHealth} onAction={showToast} />
                 ) : (
-                  <EntryPage entry={entryId} workspace={demoLibrary} onAction={showToast} />
+                  <EntryPage entry={entryId} workspace={demoLibrary} onAskChat={handleLibraryAskChat} onAction={showToast} />
                 )}
               </Suspense>
             ) : activeThread ? (

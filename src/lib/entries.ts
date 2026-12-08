@@ -4,50 +4,426 @@ export interface LibraryDoc {
   meta: string
   kind: 'doc' | 'sheet' | 'slide' | 'image' | 'page' | 'site'
   owner: string
+  fileExt?: 'pdf' | 'docx' | 'xlsx' | 'pptx' | 'png'
+  spaceId?: string
+  spaceName?: string
+  breadcrumb?: string[]
+  url?: string
+  favorite?: boolean
+  sizeLabel?: string
+  deletedAt?: string
+  excerpt?: string
+}
+
+export interface LibrarySpaceCard {
+  id: string
+  title: string
+  tag: string
+  subtitle: string
+  detail: string
+  badge?: string
+}
+
+export interface LibrarySpaceColumn {
+  id: string
+  title: string
+  cards: LibrarySpaceCard[]
+}
+
+export interface LibrarySpace {
+  id: string
+  title: string
+  description: string
+  boardTitle: string
+  boardNote: string
+  columns: LibrarySpaceColumn[]
+}
+
+export interface DriveFileItem {
+  id: string
+  title: string
+  activityMeta: string
+  section: 'recent' | 'mine' | 'shared'
+  kind: 'sheet' | 'doc'
 }
 
 export const libraryTabs = ['推荐', '页面', '幻灯片', '电子表格', '图像', '站点'] as const
 
 export const siteDocs: LibraryDoc[] = [
-  { id: 'site1', title: '波形合成器 · 实时音频沙盒', meta: '3天前 · 已发布', kind: 'site', owner: '你' },
-  { id: 'site2', title: '色板实验室 · 对比度校验', meta: '1周前 · 已发布', kind: 'site', owner: '你' },
-  { id: 'site3', title: 'Markdown 排版预览器', meta: '2周前 · 草稿', kind: 'site', owner: '你' },
+  {
+    id: 'site1',
+    title: '波形合成器 · 实时音频沙盒',
+    meta: '3天前 · 已发布',
+    kind: 'site',
+    owner: '你',
+    url: 'https://wave-synth.northstar.example/',
+    excerpt: '交互式正弦/方波/锯齿波音频合成与实时频谱演示站点。',
+  },
+  {
+    id: 'site2',
+    title: '色板实验室 · 对比度校验',
+    meta: '1周前 · 已发布',
+    kind: 'site',
+    owner: '你',
+    url: 'https://palette-lab.northstar.example/',
+    excerpt: '实时计算前景色与背景色 WCAG AA/AAA 对比度与灰阶层级。',
+  },
+  {
+    id: 'site3',
+    title: 'Markdown 排版预览器',
+    meta: '2周前 · 草稿',
+    kind: 'site',
+    owner: '你',
+    url: 'https://md-preview.northstar.example/',
+    excerpt: '离线双向链接预览、代码高亮与目录大纲联动演示工具。',
+  },
 ]
 
 export const libraryDocs: LibraryDoc[] = [
-  { id: 'd1', title: '季度产品路线图_Q4.docx', meta: '9小时前', kind: 'doc', owner: '你' },
-  { id: 'd2', title: '设计评审会议纪要', meta: '2天前', kind: 'page', owner: '你' },
-  { id: 'd3', title: '前端性能基线统计.xlsx', meta: '4天前', kind: 'sheet', owner: '你' },
-  { id: 'd4', title: '发布前核对清单_v2.docx', meta: '4天前', kind: 'doc', owner: '你' },
-  { id: 'd5', title: '组件库视觉规范.docx', meta: '4天前', kind: 'doc', owner: '你' },
-  { id: 'd6', title: '架构评审记录', meta: '1周前', kind: 'page', owner: '你' },
-  { id: 'd7', title: 'Northstar 文档站', meta: '核心模块 · 2周前', kind: 'doc', owner: '你' },
-  { id: 'd8', title: '索引检索方案', meta: '核心模块 · 2周前', kind: 'doc', owner: '你' },
-  { id: 'd9', title: '版本发布说明', meta: '核心模块 · 2周前', kind: 'doc', owner: '你' },
-  { id: 'd10', title: '导航信息架构', meta: '核心模块 · 2周前', kind: 'doc', owner: '你' },
-  { id: 'd11', title: '构建缓存优化', meta: '核心模块 · 2周前', kind: 'doc', owner: '你' },
-  { id: 'd12', title: '离线同步指标', meta: '核心模块 · 2周前', kind: 'doc', owner: '你' },
+  {
+    id: 'd1',
+    title: 'Northstar_索引引擎技术规格_v2.pdf',
+    meta: '1小时前',
+    kind: 'doc',
+    fileExt: 'pdf',
+    owner: '你',
+    sizeLabel: '2.4 MB',
+    excerpt: '定义分片指纹、倒排索引格式、增量重建策略与内存上限预算。',
+  },
+  {
+    id: 'd2',
+    title: '设计评审会议纪要',
+    meta: '2小时前',
+    kind: 'page',
+    owner: '你',
+    spaceId: 'space-demo',
+    spaceName: '示例资料空间',
+    breadcrumb: ['示例资料空间', '核心设计', '评审归档'],
+    excerpt: '记录三栏桌面壳层交互对齐决议、间距基线与键盘焦点回归事项。',
+  },
+  {
+    id: 'd3',
+    title: '前端性能基线统计.xlsx',
+    meta: '4小时前',
+    kind: 'sheet',
+    fileExt: 'xlsx',
+    owner: '你',
+    sizeLabel: '184 KB',
+    excerpt: '汇总首屏渲染、分包体积、检索延迟 P95 与内存占用基线。',
+  },
+  {
+    id: 'd-slide-1',
+    title: 'Northstar 架构演进路线',
+    meta: '4分钟前',
+    kind: 'slide',
+    fileExt: 'pptx',
+    owner: '你',
+    sizeLabel: '1.1 MB',
+    excerpt: 'Q1–Q4 增量索引引擎、混合检索排序与静态发布管线规划汇报。',
+  },
+  {
+    id: 'd-img-1',
+    title: '增量索引吞吐量对比图',
+    meta: '35分钟前',
+    kind: 'image',
+    fileExt: 'png',
+    owner: '你',
+    sizeLabel: '412 KB',
+    excerpt: '对比全量扫描与局部指纹分片在 10k 文档库下的耗时曲线。',
+  },
+  {
+    id: 'd4',
+    title: '发布前核对清单_v2.docx',
+    meta: '2天前',
+    kind: 'doc',
+    fileExt: 'docx',
+    owner: '你',
+    sizeLabel: '620 KB',
+    excerpt: '涵盖构建产物校验、主题切换、离线缓存与跨平台兼容性检查项。',
+  },
+  {
+    id: 'd5',
+    title: '季度产品路线图_Q4.docx',
+    meta: '4天前',
+    kind: 'doc',
+    fileExt: 'docx',
+    owner: '你',
+    sizeLabel: '890 KB',
+    excerpt: '梳理 Q4 交付里程碑、工作区协同功能以及研发资源排期。',
+  },
+  {
+    id: 'd6',
+    title: '架构评审记录',
+    meta: '1周前',
+    kind: 'page',
+    owner: '你',
+    spaceId: 'space-demo',
+    spaceName: '示例资料空间',
+    breadcrumb: ['示例资料空间', '架构文档', '评审记录'],
+    excerpt: '对比 Worker 线程解析与同步 AST 解析方案的性能与边界条件。',
+  },
+  {
+    id: 'd7',
+    title: 'Northstar 文档站',
+    meta: '2周前',
+    kind: 'page',
+    owner: '你',
+    spaceId: 'space-delivery',
+    spaceName: '季度交付看板',
+    breadcrumb: ['季度交付看板', '站点文档', '主站规划'],
+    excerpt: '统一静态站点构建出口、全文搜索索引与多主题样式规范。',
+  },
+  {
+    id: 'd8',
+    title: '索引检索方案',
+    meta: '2周前',
+    kind: 'doc',
+    fileExt: 'docx',
+    owner: '你',
+    spaceId: 'space-delivery',
+    spaceName: '季度交付看板',
+    excerpt: '结合 BM25 与前缀 Trie，实现 15ms 内返回本地标题与正文字段。',
+  },
+  {
+    id: 'd9',
+    title: '版本发布说明',
+    meta: '2周前',
+    kind: 'doc',
+    fileExt: 'docx',
+    owner: '你',
+    spaceId: 'space-delivery',
+    spaceName: '季度交付看板',
+    excerpt: '归纳 v0.8.0 新增的增量索引器、Diff 视图和快捷键配置特性。',
+  },
+  {
+    id: 'd10',
+    title: '导航信息架构',
+    meta: '2周前',
+    kind: 'page',
+    owner: '你',
+    spaceId: 'space-demo',
+    spaceName: '示例资料空间',
+    breadcrumb: ['示例资料空间', '界面规范', '信息架构'],
+    excerpt: '梳理侧边栏层级、顶部文件菜单及资料类型筛选的统一语义。',
+  },
 ]
 
-export const libraryShortcuts = [
-  { id: 's1', title: '示例资料空间', meta: '' },
-  { id: 's2', title: '季度交付看板', meta: '' },
+export const initialLibrarySpaces: LibrarySpace[] = [
+  {
+    id: 'space-demo',
+    title: '示例资料空间',
+    description: '这个空间集中整理 Northstar 的核心设计文档、原型规格、界面评审与验证清单，按研发阶段持续追踪每项交付。',
+    boardTitle: '研发推进看板',
+    boardNote: '同一需求可拆分为设计、实现与验收三个卡片；左侧边栏支持一键新建页面或跳转对应文档。',
+    columns: [
+      {
+        id: 'backlog',
+        title: '待评估',
+        cards: [
+          {
+            id: 'card-1',
+            title: 'AST 增量解析器 v2',
+            tag: '引擎',
+            subtitle: '块级锚点签名',
+            detail: '按段落哈希局部重算引用图谱，目标将大型仓库刷新耗时控制在 80ms 内。',
+            badge: '本周新增',
+          },
+          {
+            id: 'card-2',
+            title: '多标签分栏快捷键',
+            tag: '交互',
+            subtitle: '焦点环流控制',
+            detail: '支持左右分栏间快速切换焦点，保持模态与弹层 ESC 回退一致。',
+          },
+          {
+            id: 'card-3',
+            title: '离线导出静态 PDF',
+            tag: '导出',
+            subtitle: '分页与页眉模板',
+            detail: '补齐目录书签和双栏表格换行处理，避免跨页截断。',
+          },
+        ],
+      },
+      {
+        id: 'design',
+        title: '方案设计',
+        cards: [
+          {
+            id: 'card-4',
+            title: '资料详情顶栏工作区',
+            tag: '界面',
+            subtitle: '文档 / 幻灯片 / 表格工具',
+            detail: '按内容类型动态渲染文件菜单、缩放选择器、分享与右侧标签切换入口。',
+          },
+          {
+            id: 'card-5',
+            title: '双向引用断链提示',
+            tag: '检索',
+            subtitle: '行内标注与跳链修复',
+            detail: '检测到目标标题重命名时在侧栏提示一键更新所有关联文档。',
+          },
+        ],
+      },
+      {
+        id: 'progress',
+        title: '开发中',
+        cards: [
+          {
+            id: 'card-6',
+            title: '网格缩略图实时生成',
+            tag: '渲染',
+            subtitle: '按文档正文抽取预览',
+            detail: '已接入页面正文、表格单元格与 SVG 图表缩略图，对齐四列排版规范。',
+            badge: '重点',
+          },
+          {
+            id: 'card-7',
+            title: '列表批量选择与操作',
+            tag: '交互',
+            subtitle: '悬停勾选框与底部操作条',
+            detail: '完成多选发起对话、批量导出以及移入回收站流程。',
+          },
+        ],
+      },
+      {
+        id: 'release',
+        title: '待发布',
+        cards: [
+          {
+            id: 'card-8',
+            title: '亮暗双主题对比度校准',
+            tag: '样式',
+            subtitle: '中性灰度令牌收敛',
+            detail: '已通过全部组件视觉检查，等待合入本周发布候选版本。',
+          },
+        ],
+      },
+    ],
+  },
+  {
+    id: 'space-delivery',
+    title: '季度交付看板',
+    description: '汇总 Q4 各个里程碑文档、性能基准报表、发布说明和站点预览链接，确保按周核对验收状态。',
+    boardTitle: '季度里程碑矩阵',
+    boardNote: '按文档站、CLI 打包与跨平台适配三个工作流跟踪上线门禁条件。',
+    columns: [
+      {
+        id: 'q-plan',
+        title: '计划中',
+        cards: [
+          {
+            id: 'q-1',
+            title: 'Northstar CLI v0.9',
+            tag: 'CLI',
+            subtitle: '增量缓存命令',
+            detail: '新增 `--check-links` 与 JSON 报告输出，便于 CI 门禁集成。',
+          },
+        ],
+      },
+      {
+        id: 'q-review',
+        title: '评审中',
+        cards: [
+          {
+            id: 'q-2',
+            title: '前端性能基线复核',
+            tag: '性能',
+            subtitle: '包体积与首屏指标',
+            detail: '核心入口 Chunk 控制在 200 KB 以内，列表滚动保持 60fps。',
+            badge: '已更新',
+          },
+        ],
+      },
+      {
+        id: 'q-qa',
+        title: '验证中',
+        cards: [
+          {
+            id: 'q-3',
+            title: '静态站点暗色主题',
+            tag: '站点',
+            subtitle: '浏览器预览沙盒',
+            detail: '覆盖 1440×900 与 1866×1050 两种视口下的响应式折叠检验。',
+          },
+        ],
+      },
+      {
+        id: 'q-done',
+        title: '已就绪',
+        cards: [
+          {
+            id: 'q-4',
+            title: '发布核对清单 v2',
+            tag: '文档',
+            subtitle: '全流程上线检查',
+            detail: '全部 18 项检查通过，已锁定本周五窗口发布。',
+          },
+        ],
+      },
+    ],
+  },
 ]
+
+export const driveDocs: DriveFileItem[] = [
+  { id: 'gd-1', title: 'Northstar 季度架构台账', activityMeta: '2 天前打开', section: 'recent', kind: 'sheet' },
+  { id: 'gd-2', title: '前端组件性能追踪表.xlsx', activityMeta: '6 天前由你修改', section: 'mine', kind: 'sheet' },
+  { id: 'gd-3', title: '文档系统信息架构评审.docx', activityMeta: '1 周前共享', section: 'shared', kind: 'doc' },
+]
+
+export const initialTrashedDocs: LibraryDoc[] = [
+  {
+    id: 'trash-1',
+    title: '旧版索引迁移脚本_backup.md',
+    meta: '2周前',
+    kind: 'page',
+    owner: '你',
+    sizeLabel: '12.4 KB',
+    deletedAt: '11月28日',
+    excerpt: '已废弃的一次性迁移说明草稿。',
+  },
+  {
+    id: 'trash-2',
+    title: '季度排期草稿.xlsx',
+    meta: '3周前',
+    kind: 'sheet',
+    fileExt: 'xlsx',
+    owner: '你',
+    sizeLabel: '48.2 KB',
+    deletedAt: '11月24日',
+    excerpt: '旧版预算与排期拆分估算表。',
+  },
+  {
+    id: 'trash-3',
+    title: '未命名页面',
+    meta: '3周前',
+    kind: 'page',
+    owner: '你',
+    sizeLabel: '-',
+    deletedAt: '11月20日',
+    excerpt: '空白测试草稿页。',
+  },
+]
+
+export const libraryShortcuts = initialLibrarySpaces.map((space) => ({
+  id: space.id,
+  title: space.title,
+  meta: '',
+}))
 
 export const libraryRecent = [
+  'Northstar_索引引擎技术规格_v2.pdf',
   '设计评审会议纪要',
-  '季度产品路线图_Q4.docx',
-  'Northstar 文档站',
   '前端性能基线统计.xlsx',
-  '发布前核对清单_v2.docx',
+  'Northstar 架构演进路线',
+  '增量索引吞吐量对比图',
 ]
 
 export const libraryRecentAll = [
   ...libraryRecent,
-  '版本发布说明',
-  '导航信息架构',
-  '构建缓存优化',
-  '离线同步指标',
+  '发布前核对清单_v2.docx',
+  '季度产品路线图_Q4.docx',
+  '架构评审记录',
+  'Northstar 文档站',
 ]
 
 export type TaskStatus = 'active' | 'paused' | 'done'
